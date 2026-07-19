@@ -28,6 +28,13 @@ while x <= 10:
 
     x = x + 0.1
 
+plt.plot(x_list, y_list)
+plt.title("Вариант 15")
+plt.xlabel("x")
+plt.ylabel("f(x)")
+plt.grid(True)
+plt.show()
+
 data = []
 
 for i in range(len(x_list)):
