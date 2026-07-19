@@ -1,0 +1,40 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib import cm
+
+def f(x1, x2):
+    return (x1**2 + x2**2) / 4000 - np.cos(x1) * np.cos(x2 / np.sqrt(2)) + 1
+
+x1_min = -10
+x1_max = 10
+x2_min = -10
+x2_max = 10
+
+x10 = 0
+x20 = 0
+
+step = 0.1
+
+x1 = np.arange(x1_min, x1_max + step, step)
+x2 = np.arange(x2_min, x2_max + step, step)
+
+X1, X2 = np.meshgrid(x1, x2)
+
+Y = f(X1, X2)
+
+y0 = f(x10, x20)
+
+plt.figure(figsize=(12, 9))
+
+ax1 = plt.subplot(2, 2, 1, projection="3d")
+ax1.plot_surface(X1, X2, Y, cmap=cm.viridis)
+ax1.set_title("Изометрический вид")
+ax1.set_xlabel("x1")
+ax1.set_ylabel("x2")
+ax1.set_zlabel("y")
+ax1.view_init(30, -60)
+
+plt.suptitle("Вариант 6\nТестовая точка (0, 0), f = {:.2f}".format(y0))
+
+plt.tight_layout()
+plt.show()
