@@ -51,6 +51,15 @@ ax3.set_xlabel("x1")
 ax3.set_ylabel("y")
 ax3.grid()
 
+ax4 = plt.subplot(2, 2, 4)
+y2 = f(x10, x2)
+ax4.plot(x2, y2)
+ax4.scatter(x20, y0, color="red")
+ax4.set_title("y=f(x2)")
+ax4.set_xlabel("x2")
+ax4.set_ylabel("y")
+ax4.grid()
+
 plt.suptitle("Вариант 6\nТестовая точка (0, 0), f = {:.2f}".format(y0))
 
 plt.tight_layout()
