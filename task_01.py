@@ -5,6 +5,9 @@ import matplotlib.pyplot as plt
 
 A = -0.25
 
+if not os.path.exists("results"):
+    os.mkdir("results")
+
 x_list = []
 y_list = []
 
@@ -24,3 +27,14 @@ while x <= 10:
     y_list.append(y)
 
     x = x + 0.1
+
+data = []
+
+for i in range(len(x_list)):
+    data.append({
+        "x": x_list[i],
+        "y": y_list[i]
+    })
+
+with open("results/result.json", "w", encoding="utf-8") as file:
+    json.dump({"data": data}, file, indent=4)
