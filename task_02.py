@@ -34,6 +34,14 @@ ax1.set_ylabel("x2")
 ax1.set_zlabel("y")
 ax1.view_init(30, -60)
 
+ax2 = plt.subplot(2, 2, 2, projection="3d")
+ax2.plot_surface(X1, X2, Y, cmap=cm.viridis)
+ax2.set_title("Вид сверху")
+ax2.set_xlabel("x1")
+ax2.set_ylabel("x2")
+ax2.set_zlabel("y")
+ax2.view_init(90, -90)
+
 plt.suptitle("Вариант 6\nТестовая точка (0, 0), f = {:.2f}".format(y0))
 
 plt.tight_layout()
